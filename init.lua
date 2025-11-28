@@ -1,7 +1,20 @@
+-- setup `mapleader` and `maplocalleader` before
+-- loading lazy.nvim so that mappings are correct
+vim.g.mapleader = " "
+vim.g.maplocalleader = "\\"
+
+vim.opt.nu = true
+vim.opt.relativenumber = true
+
+vim.opt.expandtab = true
+vim.opt.tabstop = 4
+vim.opt.softtabstop = 4
+vim.opt.shiftwidth = 4
+
+vim.opt.smartindent = true
+
 require("config.lazy")
-require("config.options")
---require("lazy").setup("plugins")
---vim.cmd.colorscheme "catppuccin"
+require("lazy").setup("plugins")
 require("tokyonight").setup({
     transparent = true
 })

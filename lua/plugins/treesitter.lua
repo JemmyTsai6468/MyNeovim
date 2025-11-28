@@ -41,6 +41,7 @@ return {
         config = function(_, opts)
             local TS = require("nvim-treesitter")
             TS.setup(opts)
+	--[[
             -- whenever new file building
             vim.api.nvim_create_autocmd("FileType", {
                 group = vim.api.nvim_create_augroup("my_treesitter", { clear = true }),
@@ -64,6 +65,7 @@ return {
                     vim.bo[ev.buf].foldexpr = "v:lua.vim.treesitter.foldexpr()"
                 end,
             })
+--]]
         end
     }
 }
