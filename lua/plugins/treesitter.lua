@@ -1,71 +1,39 @@
 return {
-    {
-        "nvim-treesitter/nvim-treesitter",
-        branch = 'master',
-        build = ":TSUpdate",
-        event = { "VeryLazy" },
-        cmd = { "TSUpdate", "TSInstall", "TSLog", "TSUninstall" },
-        opts_extend = { "ensure_installed" },
-        opts = {
-            indent = { enable = true },
-            highlight = { enable = true },
-            folds = { enable = true },
-            auto_install = true,
-            ensure_installed = {
-                "bash",
-                "c",
-                "diff",
-                "html",
-                "javascript",
-                "jsdoc",
-                "json",
-                "jsonc",
-                "lua",
-                "luadoc",
-                "luap",
-                "markdown",
-                "markdown_inline",
-                "printf",
-                "python",
-                "query",
-                "regex",
-                "toml",
-                "tsx",
-                "typescript",
-                "vim",
-                "vimdoc",
-                "xml",
-                "yaml",
-            },
-        },
-        config = function(_, opts)
-            local TS = require("nvim-treesitter")
-            TS.setup(opts)
-	--[[
-            -- whenever new file building
-            vim.api.nvim_create_autocmd("FileType", {
-                group = vim.api.nvim_create_augroup("my_treesitter", { clear = true }),
-                callback = function(ev)
-                    local ft = ev.match
-                    local lang = vim.treesitter.language.get_lang(ft)
-
-                    -- Check parser availability
-                    if not require("nvim-treesitter.parsers").has_parser(lang) then
-                        return
-                    end
-
-                    -- 🌈 Highlight
-                    pcall(vim.treesitter.start, ev.buf)
-
-                    -- ⬇ Indent
-                    vim.bo[ev.buf].indentexpr = "v:lua.vim.treesitter.indent.indentexpr()"
-
-                    -- 📁 Folding
-                    vim.bo[ev.buf].foldmethod = "expr"
-                    vim.bo[ev.buf].foldexpr = "v:lua.vim.treesitter.foldexpr()"
-                end,
-            })
---]]
-        end
-    }
+	{ -- Highlight, edit, and navigate code
+		"nvim-treesitter/nvim-treesitter",
+		build = ":TSUpdate",
+		main = "nvim-treesitter.configs", -- Sets main module to use for opts
+		-- [[ Configure Treesitter ]] See `:help nvim-treesitter`
+		opts = {
+			ensure_installed = {
+				"bash",
+				"c",
+				"diff",
+				"html",
+				"lua",
+				"luadoc",
+				"markdown",
+				"markdown_inline",
+				"query",
+				"vim",
+				"vimdoc",
+			},
+			-- Autoinstall languages that are not installed
+			auto_install = true,
+			highlight = {
+				enable = true,
+				-- Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
+				--  If you are experiencing weird indenting issues, add the language to
+				--  the list of additional_vim_regex_highlighting and disabled languages for indent.
+				additional_vim_regex_highlighting = { "ruby" },
+			},
+			indent = { enable = true, disable = { "ruby" } },
+		},
+		-- There are additional nvim-treesitter modules that you can use to interact
+		-- with nvim-treesitter. You should go explore a few and see what interests you:
+		--
+		--    - Incremental selection: Included, see `:help nvim-treesitter-incremental-selection-mod`
+		--    - Show your current context: https://github.com/nvim-treesitter/nvim-treesitter-context
+		--    - Treesitter + textobjects: https://github.com/nvim-treesitter/nvim-treesitter-textobjects
+	},
 }
