@@ -19,10 +19,6 @@ return {
         -- Useful for getting pretty icons, but requires a Nerd Font.
         { 'nvim-tree/nvim-web-devicons', enabled = vim.g.have_nerd_font },
     },
-    keys = {
-        {"<leader>ff", "<cmd>Telescope find_files<cr>"},
-        {"<leader>fg", "<cmd>Telescope live_grep<cr>"}
-    },
     config = function()
         -- Telescope is a fuzzy finder that comes with a lot of different things that
         -- it can fuzzy find! It's more than just a "file finder", it can search
