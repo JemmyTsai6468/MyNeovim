@@ -15,7 +15,12 @@ rtp:prepend(lazypath)
 -- Setup lazy.nvim
 require("lazy").setup({
 	spec = {
-		"NMAC427/guess-indent.nvim", -- Detect tabstop and shiftwidth automatically
+		{
+			"NMAC427/guess-indent.nvim", -- Detect tabstop and shiftwidth automatically
+			config = function()
+				require("guess-indent").setup({})
+			end,
+		},
 		{ -- Adds git related signs to the gutter, as well as utilities for managing changes
 			"lewis6991/gitsigns.nvim",
 			opts = {
